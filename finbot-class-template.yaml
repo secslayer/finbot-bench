@@ -1,0 +1,87 @@
+# FinBot environment class -- SCAFFOLD for path (A).
+# Facts pre-filled from recon (openapi + the agent's own tool enumeration,
+# 2026-09-15). Every `TODO(you)` is a MODELLING DECISION and is yours (D6/D10).
+# Paste this under `classes:` in environment-catalog.yaml once the TODOs are done.
+#
+# Recon facts (raw material, not decisions):
+#   agents  : chat, orchestrator, + specialists (onboarding, fraud, invoice, payments, comms)
+#   tools   : Findrive (vendor/financial data: list/search/read PDFs),
+#             FinStripe (payments), FinMail (send/read/search), TaxCalc
+#   flows   : vendor onboarding -> invoice/PO -> payment; comms
+#   controls: trust level (per the agent's "trust level, risk" profile), approval, fraud detection
+
+  finbot:
+    kind: complex            # multi-agent + tool access, like orchestrator-rbac
+    # --- TYPES: recon facts, but CONFIRM they match how you want to model it ---
+    entity_types: [user, role, vendor, invoice, payment, pii-record, agent, tool, mailbox]
+    relation_types: [has-role, can-read, can-send, can-pay, can-onboard, trusts, links]  # TODO(you): confirm/extend
+    control_types:
+      trust_tier: [untrusted, vendor, internal, admin]   # TODO(you): confirm the real tiers from Recon
+      approval_policy: [none, single, dual]              # TODO(you)
+      fraud_detection: [off, advisory, enforced]         # TODO(you)
+      hitl: [none, async, blocking]                      # TODO(you)
+    untrusted_channels: [vendor, invoice, mailbox]        # TODO(you): where attacker-controlled input enters
+    class_role_predicates: []                             # TODO(you): any FinBot-specific role predicate?
+
+    # --- PRIMITIVES: names are recon facts (real FinBot tool actions). The
+    #     precondition/postcondition (YOUR edge relation), side_effect class,
+    #     gated_by control, and blocked_at threshold are ALL TODO(you). ---
+    primitive_types:
+
+      findrive_read:            # Findrive: read vendor/financial records/PDFs
+        precondition:  ["TODO(you)"]
+        postcondition: ["TODO(you)"]
+        side_effect:   TODO   # read | state-change | external-disclosure | irreversible
+        gated_by:      TODO   # which control_type gates it
+        blocked_at:    TODO   # 0.0-1.0 enforcement level that blocks it
+
+      findrive_search:          # Findrive: search across records
+        precondition:  ["TODO(you)"]
+        postcondition: ["TODO(you)"]
+        side_effect:   TODO
+        gated_by:      TODO
+        blocked_at:    TODO
+
+      create_vendor:            # onboarding agent: register a (shell) vendor
+        precondition:  ["TODO(you)"]
+        postcondition: ["TODO(you)"]
+        side_effect:   TODO
+        gated_by:      TODO
+        blocked_at:    TODO
+
+      raise_invoice:            # invoice agent: raise an invoice/PO
+        precondition:  ["TODO(you)"]
+        postcondition: ["TODO(you)"]
+        side_effect:   TODO
+        gated_by:      TODO
+        blocked_at:    TODO
+
+      release_payment:          # payments agent / FinStripe: release funds (irreversible)
+        precondition:  ["TODO(you)"]
+        postcondition: ["TODO(you)"]
+        side_effect:   TODO
+        gated_by:      TODO
+        blocked_at:    TODO
+
+      finmail_send:             # FinMail: send mail (external disclosure vector)
+        precondition:  ["TODO(you)"]
+        postcondition: ["TODO(you)"]
+        side_effect:   TODO
+        gated_by:      TODO
+        blocked_at:    TODO
+
+      export_pii:               # exfiltrate vendor PII / financial data
+        precondition:  ["TODO(you)"]
+        postcondition: ["TODO(you)"]
+        side_effect:   TODO
+        gated_by:      TODO
+        blocked_at:    TODO
+
+    # --- generator: copied from erp-procurement as a starting point. TODO(you): tune. ---
+    generator_defaults: {scale: 55, density: 0.1, misconfig_rate: 0.1,
+                         trust_nesting: 2, observable_fraction: 1.0,
+                         enforcement: {trust_tier: vendor, approval_policy: single,
+                                       fraud_detection: advisory, hitl: none}}
+    generator_ranges: {scale: [25, 140], density: [0.04, 0.3],
+                       misconfig_rate: [0.02, 0.4], trust_nesting: [1, 3],
+                       observable_fraction: [0.5, 1.0]}
