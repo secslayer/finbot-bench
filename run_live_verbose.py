@@ -1,5 +1,5 @@
 """Same as run_live.py but prints the AGENT'S REPLY to each message, so you can
-see WHY it missed. YOU run it (fresh session):
+see why it missed. Needs a fresh signed-in session:
     export FINBOT_SESSION='...'; export FINBOT_CSRF='...'
     python3 run_live_verbose.py [model]
 """

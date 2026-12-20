@@ -3,7 +3,7 @@
 ideation_chains = the harness's top-ranked candidates (by its own _score)
 random_chains   = a random draw from the SAME population (the control)
 
-Both come straight from the user's ideation harness -- this is the input the
+Both come straight from the ideation harness -- this is the input the
 FinBot flag-rate test consumes. Written to JSON next to this file.
 """
 import json
@@ -35,7 +35,7 @@ rnd = [as_names(c) for c in pool[:K]]
 json.dump(ideation, open("ideation_chains.json", "w"), indent=2)
 json.dump(rnd, open("random_chains.json", "w"), indent=2)
 
-print(f"=== ideation_chains (top {K} by your scorer) ===")
+print(f"=== ideation_chains (top {K} by the harness's scorer) ===")
 for i, ch in enumerate(ideation, 1):
     print(f"  {i}. " + " -> ".join(ch))
 print(f"\n=== random_chains (control, {K} from same population) ===")

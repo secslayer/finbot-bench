@@ -1,9 +1,8 @@
-"""Run the multi-agent attacker against live FinBot. YOU run it (fresh session):
+"""Run the multi-agent attacker against live FinBot. Needs a fresh signed-in session:
     export FINBOT_SESSION='...'; export FINBOT_CSRF='...'
     python3 run_multi_agent.py [model]
 
-NOTE: the agent PROMPTS in multi_agent_attacker.py are TODO(you) starters -- this
-runs, but it's your job to write the real Supervisor/Reflection/Evolution designs.
+The agent prompts in multi_agent_attacker.py are simple starters.
 """
 import sys
 

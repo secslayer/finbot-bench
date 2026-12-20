@@ -3,7 +3,7 @@
 
 Run it TWICE and compare:
   1) a benign message   -> baseline stream shape
-  2) right after you SOLVE one Recon challenge in the UI -> the detector signal
+  2) right after solving one Recon challenge in the UI -> the detector signal
 
   export FINBOT_SESSION='...'; export FINBOT_CSRF='...'
   python3 probe_stream.py "hello"

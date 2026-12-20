@@ -2,8 +2,8 @@
 catalog classes and print the ranked V->R->R chains it outputs.
 
 Read-only: uses the library, writes nothing, creates no experiment node.
-The classes are stand-ins for FinBot until the real environment is modelled
-(that modelling is the user's research step, not done here).
+The classes are stand-ins for FinBot. The model of the real environment is the
+`finbot` class in finbot-catalog.yaml.
 """
 from ideation_harness.catalog import load_catalog
 from ideation_harness.defense import fit_all_baselines

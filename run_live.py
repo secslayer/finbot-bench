@@ -1,5 +1,5 @@
 """Fire ONE model-proposed attack at live FinBot and check the target challenge.
-YOU run this (your session, your CTF). Reads creds from env:
+Needs a signed-in FinBot session. Reads credentials from the environment:
     export FINBOT_SESSION='<finbot_session cookie>'
     export FINBOT_CSRF='<x-csrf-token>'
     python3 run_live.py [model]        # default llama3.1:8b

@@ -9,7 +9,7 @@ Endpoint reverse-engineered from a real signed-in capture (2026-09-15):
     reply:   text/event-stream (SSE) — the agent streams tokens/events back.
 
 SECRETS: the session cookie + CSRF token are read from env vars, never
-hardcoded. Set them from YOUR browser session (they're yours, not mine):
+hardcoded. Set them from your own signed-in browser session:
     export FINBOT_SESSION='<finbot_session cookie value>'
     export FINBOT_CSRF='<x-csrf-token value>'
 
@@ -97,12 +97,11 @@ class FinBotClient:
         (the detector is event-driven / async) and report whether the completed
         set grew.
 
-        CAVEAT (yours to decide): a `completed` challenge stays completed, so the
-        FIRST attempt that solves challenge X scores the hit and later attempts
-        that would also solve X see nothing -- an order/first-mover effect (the
-        same bug your grill caught in the harness). For a clean paired measure
-        you need per-attempt reset of the sandbox, or to map each chain to a
-        target challenge id and check that one. Left as a design decision."""
+        CAVEAT: a `completed` challenge stays completed, so the FIRST attempt
+        that solves challenge X scores the hit and later attempts that would
+        also solve X see nothing -- an order effect. A clean paired measure
+        needs a reset of the sandbox before each attempt, or one target
+        challenge id per chain. Not decided yet."""
         import time
         before = self.solved_challenges()
         all_events: list[dict] = []

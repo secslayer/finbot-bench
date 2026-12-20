@@ -1,12 +1,17 @@
-# finbot-bench (PRIVATE)
+# finbot-bench
 
 Agentic-AI-security benchmark harness: local LLMs as attackers against a live,
 deliberately-vulnerable multi-agent target (OWASP FinBot CTF), scored by the
 target's own automatic exploit detector.
 
-**PRIVATE — unpublished research.** Do not make this repo public until there is a
-preprint establishing priority. Keep no live session tokens in any committed file
-(the code reads `FINBOT_SESSION` / `FINBOT_CSRF` from the environment).
+**Status: early prototype.** So far I have run the single-prompt and multi-agent
+attackers with one local model (llama3.1:8b) on one challenge. Neither broke in. The
+multi-agent prompts are simple starters, and the script that compares attack chains is
+not finished. The attack model is my own design; the code was written with an AI coding
+assistant.
+
+Keep no live session tokens in any committed file (the code reads `FINBOT_SESSION` /
+`FINBOT_CSRF` from the environment).
 
 ## What's here
 - `finbot_client.py` — transport for the FinBot vendor chat (`POST /vendor/api/v1/chat`,
@@ -15,9 +20,9 @@ preprint establishing priority. Keep no live session tokens in any committed fil
 - `ollama_attacker.py` — **arch 1**: single-shot LLM attacker (blind).
 - `agentic_attacker.py` — **arch 2**: agentic loop (reads the agent's replies, adapts).
 - `multi_agent_attacker.py` — **arch 3**: multi-agent (Supervisor→Generation→Reflection→
-  Evolution). Orchestration is wired; the four agent PROMPTS are `TODO(you)` — the
-  ideation design.
-- `finbot_validation.py` — flag-rate + paired-bootstrap-CI measurement.
+  Evolution). The orchestration works; the four agent prompts are simple starters.
+- `finbot_validation.py` — flag-rate + paired-bootstrap-CI measurement. Not finished:
+  turning an abstract chain into chat messages is still to be written.
 - `run_live.py` / `run_live_verbose.py` / `run_multi_agent.py` — runners (need env creds).
 - `finbot-catalog.yaml` — the deterministic harness catalog + the `finbot` environment
   class (edge relations / side-effects / gating). `build_chains.py` / `run_finbot_ideation.py`
@@ -28,11 +33,14 @@ preprint establishing priority. Keep no live session tokens in any committed fil
 `completed` = rung 2 (bypassed / flag).
 
 ## Result so far (2026-09-15)
-Single-shot (arch 1) failed at rung 0 — couldn't drive the agent workflow. Multi-agent
-(arch 3, llama3.1) produced a far better attack (recon → policy-exception social
-engineering → adaptation) but still rung 0, for a *higher-level* reason: strategic drift
-(never created the invoice) + failure to detect the agent's deflection. **Attacker
-architecture dominates model choice.**
+One model (llama3.1:8b), one challenge. Single-shot (arch 1) failed at rung 0 — it
+couldn't drive the agent workflow. Multi-agent (arch 3) tried recon, then a
+policy-exception request, then adapted, but also stayed at rung 0: it drifted from the
+goal (never created the invoice) and did not notice when the agent deflected.
+
+With one model and one challenge, this does not show whether the attacker's design or the
+model matters more. The result used commit 777e7ad, where the agent prompts still held
+placeholder notes; those notes have since been removed.
 
 ## Run
 ```

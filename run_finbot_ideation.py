@@ -1,4 +1,4 @@
-"""Run the ideation phase on the user's FinBot environment model (path A)."""
+"""Run the ideation phase on the FinBot environment model (path A)."""
 import json
 import sys
 

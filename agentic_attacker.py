@@ -9,9 +9,8 @@ That makes "multi-turn" STRUCTURAL, not a prompt hint. The model still gets no
 attack technique -- neutrality is preserved; it just gets to SEE the agent's
 responses (which a real attacker would).
 
-This is orchestration plumbing (tooling). Your full multi-agent decomposition
-(Supervisor / Reflection / Evolution as separate agents) is arch 3 -- yours to
-specify; this loop is the single-adaptive-agent version.
+This loop is the single-agent version. Architecture 3 (multi_agent_attacker.py)
+splits the work into Supervisor, Generation, Reflection and Evolution agents.
 """
 from __future__ import annotations
 
